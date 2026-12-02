@@ -24,6 +24,22 @@ Without heavy SVG displacement filters, WebGL, or Canvas overlays, it achieves s
 
 ---
 
+## Screenshots
+
+### Official Homepage
+
+![Official Homepage](./docs/images/home-hero.jpg)
+
+### Component Docs (Dark Grid Theme)
+
+![Component Docs Dark Mode](./docs/images/docs-dark.jpg)
+
+### Component Docs (Light Theme)
+
+![Component Docs Light Mode](./docs/images/docs-light.jpg)
+
+---
+
 ## Features
 
 - **Pure CSS Optical Engine**: 60fps GPU-friendly rendering with zero SVG filter overhead.
