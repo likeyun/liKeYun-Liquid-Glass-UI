@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass UI · 液态玻璃组件文档</title>
+  <link rel="stylesheet" href="./liquid-glass.css" />
+  <style>
+    :root {
+      --doc-bg: #0c1018;
+      --doc-surface: #121826;
+      --doc-surface-2: #171f30;
+      --doc-border: rgba(255, 255, 255, 0.09);
+      --doc-border-strong: rgba(255, 255, 255, 0.16);
+      --doc-text: #eef3fb;
+      --doc-text-secondary: #9aa7bd;
+      --doc-text-muted: #6c7a93;
+      --doc-accent: #1677ff;
+      --doc-accent-soft: rgba(22, 119, 255, 0.16);
+      --doc-code-bg: #0a0e17;
+      --doc-sidebar-w: 258px;
+      --doc-header-h: 60px;
+    }
+
+    body[data-theme="light"] {
+      --doc-bg: #f7f8fa;
+      --doc-surface: #ffffff;
+      --doc-surface-2: #f2f4f8;
+      --doc-border: #e5e8ef;
+      --doc-border-strong: #d4d9e3;
+      --doc-text: #1d2129;
+      --doc-text-secondary: #4e5969;
+      --doc-text-muted: #86909c;
+      --doc-accent: #165dff;
+      --doc-accent-soft: rgba(22, 93, 255, 0.09);
+      --doc-code-bg: #f6f8fb;
+
+      /* 同步液态玻璃浅色主题变量 */
+      --lg-text: #162235;
+      --lg-bg-hover: rgba(255, 255, 255, 0.72);
+      --lg-overlay-bg: rgba(248, 251, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== 顶部导航栏 ===================== */
+    .doc-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: var(--doc-header-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--doc-surface);
+      border-bottom: 1px solid var(--doc-border);
+    }
+
+    .doc-header__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doc-mobile-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--doc-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--doc-text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doc-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--doc-text);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .doc-logo__mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0279ff 0%, #37b9ff 100%);
+      box-shadow:
+        inset -1px -1px 1px rgba(255, 255, 255, 0.35),
+        inset 1px 1px 2px #9ad1ff;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .doc-version {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--doc-accent-soft);
+      color: var(--doc-accent);
+    }
+
+    .doc-header__right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--doc-surface-2);
+      border: 1px solid var(--doc-border);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--doc-text-secondary);
+      font-size: 12.5px;
+      font-family: inherit;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--doc-text);
+    }
+
+    .theme-btn.is-selected {
+      background: var(--doc-accent);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .header-action {
+      border: 1px solid var(--doc-border);
+      background: var(--doc-surface-2);
+      color: var(--doc-text);
+      font-size: 12.5px;
+      font-family: inherit;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .header-action:hover {
+      border-color: var(--doc-accent);
+      color: var(--doc-accent);
+    }
+
+    /* ===================== 左右主布局 ===================== */
+    .doc-layout {
+      display: flex;
+      padding-top: var(--doc-header-h);
+      min-height: 100vh;
+    }
+
+    /* 左侧边栏 */
+    .doc-sidebar {
+      position: fixed;
+      top: var(--doc-header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--doc-sidebar-w);
+      background: var(--doc-surface);
+      border-right: 1px solid var(--doc-border);
+      display: flex;
+      flex-direction: column;
+      z-index: 150;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-search {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--doc-border);
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--doc-border);
+      background: var(--doc-surface-2);
+      color: var(--doc-text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sidebar-search input:focus {
+      border-color: var(--doc-accent);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 28px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--doc-border-strong) transparent;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: var(--doc-border-strong);
+      border-radius: 999px;
+    }
+
+    .nav-group {
+      margin-bottom: 16px;
+    }
+
+    .nav-group.is-hidden {
+      display: none;
+    }
+
+    .nav-group__title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--doc-text-muted);
+      padding: 6px 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--doc-text-secondary);
+      font-size: 13.5px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .nav-item:hover {
+      background: var(--doc-surface-2);
+      color: var(--doc-text);
+    }
+
+    .nav-item.is-active {
+      background: var(--doc-accent-soft);
+      color: var(--doc-accent);
+      font-weight: 600;
+    }
+
+    .nav-item.is-hidden {
+      display: none;
+    }
+
+    .nav-item__sub {
+      font-size: 11.5px;
+      opacity: 0.65;
+      font-weight: 400;
+    }
+
+    /* 右侧文档正文区 */
+    .doc-main {
+      flex: 1;
+      margin-left: var(--doc-sidebar-w);
+      min-width: 0;
+      padding: 36px 44px 80px;
+    }
+
+    .doc-content {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .doc-page {
+      display: none;
+      animation: pageFadeIn 0.2s ease;
+    }
+
+    .doc-page.is-active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--doc-border);
+    }
+
+    .page-header__title {
+      font-size: 28px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .page-header__en {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--doc-text-muted);
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--doc-surface-2);
+    }
+
+    .page-header__desc {
+      font-size: 14px;
+      color: var(--doc-text-secondary);
+      line-height: 1.7;
+    }
+
+    .doc-h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-h2::before {
+      content: "";
+      width: 3px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--doc-accent);
+    }
+
+    /* ===================== Demo 卡片 ===================== */
+    .demo-box {
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      background: var(--doc-surface);
+      margin-bottom: 24px;
+      overflow: visible;
+    }
+
+    /* Demo 顶部实景舞台 */
+    .demo-stage {
+      position: relative;
+      padding: 36px 28px;
+      border-radius: 11px 11px 0 0;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      min-height: 140px;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.35s ease;
+    }
+
+    .demo-stage--col {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .demo-stage--center {
+      justify-content: center;
+    }
+
+    .demo-stage--tall {
+      min-height: 280px;
+      align-items: flex-start;
+      padding-top: 32px;
+    }
+
+    /* 4 种舞台背景主题 */
+    body[data-theme="grid"] .demo-stage {
+      background:
+        repeating-linear-gradient(-12deg, rgba(220, 232, 248, 0.2) 0px, rgba(220, 232, 248, 0.2) 2px, transparent 2px, transparent 14px),
+        repeating-linear-gradient(78deg, rgba(255, 255, 255, 0.12) 0px, rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px, transparent 22px),
+        radial-gradient(ellipse 68% 36% at 52% 44%, rgba(210, 224, 242, 0.48), transparent 72%),
+        radial-gradient(circle 140px at 20% 50%, rgba(215, 165, 105, 0.42), transparent 70%),
+        radial-gradient(circle 160px at 80% 42%, rgba(45, 145, 255, 0.4), transparent 70%),
+        linear-gradient(145deg, #1b283c 0%, #0d1626 50%, #152236 100%);
+    }
+
+    body[data-theme="aurora"] .demo-stage {
+      background:
+        radial-gradient(circle 280px at 18% 30%, rgba(0, 168, 255, 0.72), transparent 68%),
+        radial-gradient(circle 300px at 82% 35%, rgba(132, 68, 255, 0.68), transparent 70%),
+        radial-gradient(circle 260px at 52% 82%, rgba(0, 232, 198, 0.5), transparent 68%),
+        linear-gradient(135deg, #071121 0%, #0e1736 50%, #091829 100%);
+    }
+
+    body[data-theme="prism"] .demo-stage {
+      background:
+        linear-gradient(125deg, transparent 18%, rgba(255, 92, 156, 0.5) 38%, rgba(52, 160, 255, 0.55) 54%, transparent 74%),
+        linear-gradient(45deg, transparent 28%, rgba(255, 200, 80, 0.3) 48%, transparent 68%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 40px),
+        linear-gradient(180deg, #090d16 0%, #121826 100%);
+    }
+
+    body[data-theme="light"] .demo-stage {
+      color: #162235;
+      background:
+        radial-gradient(circle 280px at 16% 28%, rgba(92, 178, 255, 0.48), transparent 68%),
+        radial-gradient(circle 300px at 84% 32%, rgba(162, 134, 255, 0.42), transparent 70%),
+        radial-gradient(circle 240px at 50% 82%, rgba(86, 226, 206, 0.36), transparent 68%),
+        linear-gradient(135deg, #e5effd 0%, #f5f8ff 50%, #dfebfc 100%);
+    }
+
+    /* Demo 描述栏 + 操作栏 */
+    .demo-meta {
+      padding: 16px 22px;
+      border-top: 1px solid var(--doc-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .demo-meta__info h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .demo-meta__info p {
+      font-size: 13px;
+      color: var(--doc-text-secondary);
+    }
+
+    .demo-meta__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .code-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--doc-border);
+      background: var(--doc-surface-2);
+      color: var(--doc-text-secondary);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .code-btn:hover,
+    .code-btn.is-active {
+      border-color: var(--doc-accent);
+      color: var(--doc-accent);
+    }
+
+    /* 折叠代码区 */
+    .demo-code {
+      display: none;
+      border-top: 1px solid var(--doc-border);
+      background: var(--doc-code-bg);
+      border-radius: 0 0 11px 11px;
+      overflow-x: auto;
+    }
+
+    .demo-code.is-open {
+      display: block;
+    }
+
+    .demo-code pre {
+      margin: 0;
+      padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--doc-text);
+      white-space: pre;
+    }
+
+    /* ===================== API / 类名表格 ===================== */
+    .doc-table-wrap {
+      border: 1px solid var(--doc-border);
+      border-radius: 10px;
+      overflow-x: auto;
+      background: var(--doc-surface);
+      margin-bottom: 24px;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .doc-table th {
+      padding: 12px 16px;
+      background: var(--doc-surface-2);
+      color: var(--doc-text-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--doc-border);
+      white-space: nowrap;
+    }
+
+    .doc-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--doc-border);
+      color: var(--doc-text);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .doc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .doc-table code,
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--doc-surface-2);
+      color: var(--doc-accent);
+      border: 1px solid var(--doc-border);
+    }
+
+    /* ===================== 总览卡片墙 ===================== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .overview-card {
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      background: var(--doc-surface);
+      padding: 18px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--doc-text);
+      font-family: inherit;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .overview-card:hover {
+      border-color: var(--doc-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .overview-card__tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--doc-accent-soft);
+      color: var(--doc-accent);
+      margin-bottom: 10px;
+    }
+
+    .overview-card__title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .overview-card__desc {
+      font-size: 12.5px;
+      color: var(--doc-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ===================== 在线调参器布局 ===================== */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--doc-text-secondary);
+    }
+
+    .control-label code {
+      color: var(--doc-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #0279ff;
+      cursor: pointer;
+    }
+
+    /* ===================== 辅助样式 ===================== */
+    .glass-btn-sm {
+      height: 40px;
+      padding: 0 18px;
+      font-size: 14px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gel-btn-sm {
+      height: 40px;
+      min-width: auto;
+      padding: 0 20px;
+      font-size: 14px;
+    }
+
+    .stage-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .stage-tab-panel {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .form-field {
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+
+    /* 底部上下页导航 */
+    .doc-pager {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--doc-border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pager-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--doc-border);
+      background: var(--doc-surface);
+      color: var(--doc-text);
+      font-size: 13.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .pager-btn:hover {
+      border-color: var(--doc-accent);
+      color: var(--doc-accent);
+    }
+
+    .pager-btn[hidden] {
+      visibility: hidden;
+      display: inline-block;
+    }
+
+    /* 浅色背景舞台内部文字与图标微调 */
+    body[data-theme="light"] .lg-search-bar:not(.is-active) .lg-search-bar__input,
+    body[data-theme="light"] .lg-search-bar:not(.is-active) .lg-search-bar__input::placeholder,
+    body[data-theme="light"] .lg-orb-btn__label {
+      color: #162235;
+      text-shadow: none;
+    }
+
+    body[data-theme="light"] .lg-search-bar:not(.is-active) .lg-search-bar__icon {
+      color: #0279ff;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    body[data-theme="light"] .lg-dropdown__item:hover {
+      background: rgba(2, 121, 255, 0.1);
+    }
+
+    body[data-theme="light"] .lg-dropdown__divider {
+      background: rgba(22, 34, 53, 0.12);
+    }
+
+    body[data-theme="light"] .lg-dropdown__item--danger {
+      color: #dc2646;
+    }
+
+    body[data-theme="light"] .lg-modal-backdrop {
+      background: rgba(18, 36, 66, 0.24);
+    }
+
+    body[data-theme="light"] .lg-dock__btn:not(.is-active) {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    /* 响应式移动端抽屉 */
+    @media (max-width: 900px) {
+      .doc-mobile-btn {
+        display: inline-flex;
+      }
+      .doc-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.3);
+      }
+      .doc-sidebar.is-open {
+        transform: translateX(0);
+      }
+      .doc-main {
+        margin-left: 0;
+        padding: 24px 18px 64px;
+      }
+      .overview-grid,
+      .playground-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="grid">
+  <div class="lg-toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="doc-header">
+    <div class="doc-header__left">
+      <button class="doc-mobile-btn" id="mobileMenuBtn" type="button" aria-label="打开组件菜单">☰</button>
+      <a class="doc-logo" href="#overview" data-goto="overview">
+        <span class="doc-logo__mark">LG</span>
+        <span>Liquid Glass UI</span>
+      </a>
+      <span class="doc-version">v1.0 纯 CSS</span>
+    </div>
+
+    <div class="doc-header__right">
+      <div class="theme-group" role="group" aria-label="切换预览背景">
+        <button class="theme-btn is-selected" type="button" data-set-theme="grid">深邃网格</button>
+        <button class="theme-btn" type="button" data-set-theme="aurora">深海极光</button>
+        <button class="theme-btn" type="button" data-set-theme="prism">暗夜棱镜</button>
+        <button class="theme-btn" type="button" data-set-theme="light">浅色模式</button>
+      </div>
+      <button class="header-action" type="button" data-goto="playground">⚙ 在线调参</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <!-- 左侧组件目录侧边栏 -->
+    <aside class="doc-sidebar" id="docSidebar">
+      <div class="sidebar-search">
+        <input type="text" id="sidebarSearch" placeholder="搜索组件（如 Modal / Dropdown）" aria-label="搜索组件" />
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="组件目录">
+        <div class="nav-group">
+          <div class="nav-group__title">开始使用</div>
+          <button class="nav-item is-active" type="button" data-page="overview" data-keywords="概览 首页 介绍 快速开始 overview">
+            <span>组件总览</span><span class="nav-item__sub">Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-page="playground" data-keywords="在线调参 主题 变量 playground css">
+            <span>在线调参器</span><span class="nav-item__sub">Playground</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__title">核心特征组件</div>
+          <button class="nav-item" type="button" data-page="search-bar" data-keywords="搜索栏 全局检索 search bar">
+            <span>液态搜索栏</span><span class="nav-item__sub">SearchBar</span>
+          </button>
+          <button class="nav-item" type="button" data-page="orb-button" data-keywords="圆形按钮 快捷入口 orb circle">
+            <span>圆形快捷入口</span><span class="nav-item__sub">OrbButton</span>
+          </button>
+          <button class="nav-item" type="button" data-page="gel-button" data-keywords="主按钮 凝胶按钮 button gel">
+            <span>高光凝胶按钮</span><span class="nav-item__sub">GelButton</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__title">通用与表单</div>
+          <button class="nav-item" type="button" data-page="glass-card" data-keywords="通用容器 卡片 胶囊 玻璃 glass card">
+            <span>通用液态容器</span><span class="nav-item__sub">Glass</span>
+          </button>
+          <button class="nav-item" type="button" data-page="form-controls" data-keywords="表单 输入框 开关 input switch">
+            <span>表单控件</span><span class="nav-item__sub">Input / Switch</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__title">浮层与反馈</div>
+          <button class="nav-item" type="button" data-page="modal" data-keywords="弹窗 对话框 modal dialog">
+            <span>弹窗</span><span class="nav-item__sub">Modal</span>
+          </button>
+          <button class="nav-item" type="button" data-page="dropdown" data-keywords="下拉菜单 选择器 dropdown menu select">
+            <span>下拉菜单</span><span class="nav-item__sub">Dropdown</span>
+          </button>
+          <button class="nav-item" type="button" data-page="toast" data-keywords="轻提示 通知 消息 toast message">
+            <span>轻提示</span><span class="nav-item__sub">Toast</span>
+          </button>
+          <button class="nav-item" type="button" data-page="tooltip" data-keywords="悬浮提示 文字提示 tooltip">
+            <span>悬浮提示</span><span class="nav-item__sub">Tooltip</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group__title">导航与数据展示</div>
+          <button class="nav-item" type="button" data-page="tabs" data-keywords="选项卡 分段控制器 tabs segmented">
+            <span>分段选项卡</span><span class="nav-item__sub">Tabs</span>
+          </button>
+          <button class="nav-item" type="button" data-page="data-display" data-keywords="进度条 徽章 状态 progress badge">
+            <span>进度条与徽章</span><span class="nav-item__sub">Progress / Badge</span>
+          </button>
+          <button class="nav-item" type="button" data-page="dock" data-keywords="悬浮工具栏 dock toolbar">
+            <span>悬浮工具栏</span><span class="nav-item__sub">Dock</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 右侧文档主区域 -->
+    <main class="doc-main">
+      <div class="doc-content">
+
+        <!-- ==================== PAGE 1: 组件总览 Overview ==================== -->
+        <article class="doc-page is-active" id="page-overview">
+          <div class="page-header">
+            <h1 class="page-header__title">组件总览 <span class="page-header__en">Overview</span></h1>
+            <p class="page-header__desc">
+              一套纯 CSS、零外部依赖的通用液态玻璃（Liquid Glass）UI 组件库（无 SVG 滤镜、无 Canvas）。只需引入 <code class="inline-code">liquid-glass.css</code>，即可随时在任意网页项目中复用。
+            </p>
+          </div>
+
+          <h2 class="doc-h2">实景组合预览</h2>
+          <div class="demo-box">
+            <div class="demo-stage" style="justify-content: space-between; padding: 42px 28px;">
+              <div class="lg-search-bar" style="flex: 1 1 420px; max-width: 500px; min-height: 82px;">
+                <span class="lg-search-bar__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="6.8"></circle>
+                    <line x1="19.5" y1="19.5" x2="16" y2="16"></line>
+                  </svg>
+                </span>
+                <input class="lg-search-bar__input" type="text" placeholder="请输入关键字或命令搜索" />
+                <button class="lg-gel-btn" type="button" data-toast-msg="正在检索匹配结果..." data-toast-type="success">搜索</button>
+              </div>
+              <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+                <button class="lg-orb-btn" type="button" data-toast-msg="已进入「工作台」">
+                  <span class="lg-orb-btn__icon">
+                    <svg viewBox="0 0 64 64" fill="none">
+                      <path d="M16 20L34 12L50 18V44L32 52L16 46V20Z" fill="#329cff"/>
+                      <path d="M16 20L34 12L50 18L32 26L16 20Z" fill="#8ee3ff"/>
+                      <path d="M32 26L50 18V44L32 52V26Z" fill="#0d66e8" fill-opacity="0.5"/>
+                    </svg>
+                  </span>
+                  <span class="lg-orb-btn__label">工作台</span>
+                </button>
+                <button class="lg-orb-btn" type="button" data-toast-msg="已打开「实时监控」">
+                  <span class="lg-orb-btn__icon">
+                    <svg viewBox="0 0 64 64" fill="none">
+                      <ellipse cx="32" cy="33" rx="19" ry="21" transform="rotate(-10 32 33)" fill="#2db4ff"/>
+                      <ellipse cx="30" cy="33" rx="14" ry="16" transform="rotate(-10 30 33)" fill="#e8fbff"/>
+                      <path d="M30 22V33L37 37" stroke="#0b6eff" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="lg-orb-btn__label">实时监控</span>
+                </button>
+                <button class="lg-orb-btn" type="button" data-toast-msg="已唤起「智能助手」">
+                  <span class="lg-orb-btn__icon">
+                    <svg viewBox="0 0 64 64" fill="none">
+                      <rect x="14" y="16" width="36" height="32" rx="8" fill="#2c9eff"/>
+                      <circle cx="27" cy="29" r="5" fill="#fff"/>
+                      <path d="M20 41C20 37.5 23 35.5 27 35.5C31 35.5 34 37.5 34 41" fill="#fff"/>
+                      <rect x="37" y="26" width="8" height="3" rx="1.5" fill="#dff8ff"/>
+                      <rect x="37" y="33" width="8" height="3" rx="1.5" fill="#dff8ff"/>
+                    </svg>
+                  </span>
+                  <span class="lg-orb-btn__label">智能助手</span>
+                </button>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>核心 5 行 CSS 原理</h3>
+                <p>5% 透明底色 + backdrop-filter: blur(10px) + 左上/右下对角双向 inset 高光阴影。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制核心 CSS</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;!-- 引入独立样式库 --&gt;
+&lt;link rel="stylesheet" href="./liquid-glass.css" /&gt;
+
+/* 或直接复制最简 5 行液态玻璃核心 CSS */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 2px 2px 2px rgba(255, 255, 255, 0.5),
+    inset -2px -2px 2px rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}</pre></div>
+          </div>
+
+          <h2 class="doc-h2">全部组件快速导航</h2>
+          <div class="overview-grid">
+            <button class="overview-card" type="button" data-goto="modal">
+              <span class="overview-card__tag">浮层反馈</span>
+              <div class="overview-card__title">Modal 弹窗</div>
+              <div class="overview-card__desc">带背景虚化遮罩、Esc 关闭与表单布局的液态玻璃对话框。</div>
+            </button>
+            <button class="overview-card" type="button" data-goto="dropdown">
+              <span class="overview-card__tag">浮层反馈</span>
+              <div class="overview-card__title">Dropdown 下拉菜单</div>
+              <div class="overview-card__desc">支持操作菜单、危险操作项与状态回显选择器。</div>
+            </button>
+            <button class="overview-card" type="button" data-goto="tabs">
+              <span class="overview-card__tag">导航展示</span>
+              <div class="overview-card__title">Tabs 分段选项卡</div>
+              <div class="overview-card__desc">胶囊形分段切换栏，选中态带双高光浮起玻璃感。</div>
+            </button>
+            <button class="overview-card" type="button" data-goto="toast">
+              <span class="overview-card__tag">浮层反馈</span>
+              <div class="overview-card__title">Toast 轻提示</div>
+              <div class="overview-card__desc">右上角悬浮液态通知气泡，支持成功/信息/警告/错误态。</div>
+            </button>
+            <button class="overview-card" type="button" data-goto="form-controls">
+              <span class="overview-card__tag">通用表单</span>
+              <div class="overview-card__title">Input &amp; Switch</div>
+              <div class="overview-card__desc">液态玻璃输入框与高光凝胶滑动开关。</div>
+            </button>
+            <button class="overview-card" type="button" data-goto="dock">
+              <span class="overview-card__tag">导航展示</span>
+              <div class="overview-card__title">Dock &amp; Tooltip</div>
+              <div class="overview-card__desc">弹性悬浮工具栏搭配零 JS 纯 CSS 液态文字提示。</div>
+            </button>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 2: 在线调参 Playground ==================== -->
+        <article class="doc-page" id="page-playground">
+          <div class="page-header">
+            <h1 class="page-header__title">在线调参器 <span class="page-header__en">Playground</span></h1>
+            <p class="page-header__desc">
+              实时拖动下方 CSS 变量，文档站内所有组件（搜索栏、Modal、Dropdown、卡片、Tabs）都会同步变化，调完直接一键复制 CSS。
+            </p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--col">
+              <div class="stage-row">
+                <div class="lg-glass lg-glass--card" style="padding: 20px 24px; flex: 1 1 240px;">
+                  <div style="font-weight: 600; margin-bottom: 6px;">实时预览卡片</div>
+                  <div style="font-size: 13px; opacity: 0.82;">拖动下方滑块即时观察模糊半径、通透度与边缘高光变化。</div>
+                </div>
+                <button class="lg-orb-btn" type="button">
+                  <span style="font-size: 24px;">✨</span>
+                  <span class="lg-orb-btn__label">实时预览</span>
+                </button>
+                <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button">胶囊按钮</button>
+              </div>
+            </div>
+
+            <div style="padding: 24px;">
+              <div class="playground-grid">
+                <div>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>背景模糊半径 <code class="inline-code">--lg-blur</code></span>
+                      <code id="valBlur">10px</code>
+                    </div>
+                    <input id="ctrlBlur" type="range" min="0" max="24" step="1" value="10" />
+                  </div>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>底色白透明度 <code class="inline-code">--lg-bg</code></span>
+                      <code id="valBg">0.05</code>
+                    </div>
+                    <input id="ctrlBg" type="range" min="0" max="0.45" step="0.01" value="0.05" />
+                  </div>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>边缘高光厚度 <code class="inline-code">--lg-rim-size</code></span>
+                      <code id="valRimSize">2px</code>
+                    </div>
+                    <input id="ctrlRimSize" type="range" min="0.5" max="4" step="0.5" value="2" />
+                  </div>
+                  <div class="control-group">
+                    <div class="control-label">
+                      <span>边缘高光亮度 <code class="inline-code">--lg-rim-color</code></span>
+                      <code id="valRimAlpha">0.50</code>
+                    </div>
+                    <input id="ctrlRimAlpha" type="range" min="0.1" max="0.95" step="0.05" value="0.5" />
+                  </div>
+                  <div style="display: flex; gap: 10px; margin-top: 18px;">
+                    <button class="lg-gel-btn gel-btn-sm" type="button" id="copyTunerCssBtn">复制当前 CSS</button>
+                    <button class="header-action" type="button" id="resetTunerBtn" style="height: 40px; padding: 0 16px;">恢复默认参数</button>
+                  </div>
+                </div>
+                <div class="demo-code is-open" style="border: 1px solid var(--doc-border); border-radius: 10px;">
+                  <pre id="liveCssOutput"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="doc-h2">全局 CSS 变量表</h2>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>变量名</th><th>说明</th><th>默认值</th></tr></thead>
+              <tbody>
+                <tr><td><code>--lg-blur</code></td><td>背景高斯模糊半径</td><td><code>10px</code></td></tr>
+                <tr><td><code>--lg-bg</code></td><td>玻璃表面填充底色</td><td><code>rgba(255, 255, 255, 0.05)</code></td></tr>
+                <tr><td><code>--lg-bg-hover</code></td><td>悬停交互态填充底色</td><td><code>rgba(255, 255, 255, 0.3)</code></td></tr>
+                <tr><td><code>--lg-rim-size</code></td><td>对角内阴影高光偏移厚度</td><td><code>2px</code></td></tr>
+                <tr><td><code>--lg-rim-color</code></td><td>边缘高光颜色与透明度</td><td><code>rgba(255, 255, 255, 0.5)</code></td></tr>
+                <tr><td><code>--lg-overlay-bg</code></td><td>悬浮浮层（Modal / Dropdown / Toast）专用通透底色</td><td><code>rgba(14, 24, 42, 0.84)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 3: SearchBar 液态搜索栏 ==================== -->
+        <article class="doc-page" id="page-search-bar">
+          <div class="page-header">
+            <h1 class="page-header__title">液态搜索栏 <span class="page-header__en">SearchBar</span></h1>
+            <p class="page-header__desc">大尺寸胶囊液态玻璃搜索栏，内置纯 CSS 半透明图标徽章、输入框、凝胶确认按钮，并提供紧凑变体与激活展开态。</p>
+          </div>
+
+          <h2 class="doc-h2">基础与展开态</h2>
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--col">
+              <div class="lg-search-bar" id="docSearchBar">
+                <span class="lg-search-bar__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="6.8"></circle>
+                    <line x1="19.5" y1="19.5" x2="16" y2="16"></line>
+                  </svg>
+                </span>
+                <input class="lg-search-bar__input" type="text" placeholder="请输入关键字搜索" />
+                <button class="lg-gel-btn" type="button" data-toast-msg="已触发检索" data-toast-type="success">搜索</button>
+              </div>
+              <div>
+                <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" id="toggleSearchActive">
+                  切换 .is-active 展开态（纯白卡片）
+                </button>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>标准尺寸 &amp; 激活展开态</h3>
+                <p>给 <code>.lg-search-bar</code> 添加 <code>.is-active</code> 可平滑过渡为聚焦后的纯白高对比输入态。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-search-bar"&gt;
+  &lt;span class="lg-search-bar__icon"&gt;
+    &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"&gt;
+      &lt;circle cx="11" cy="11" r="6.8" /&gt;
+      &lt;line x1="19.5" y1="19.5" x2="16" y2="16" /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;input class="lg-search-bar__input" type="text" placeholder="请输入关键字搜索" /&gt;
+  &lt;button class="lg-gel-btn" type="button"&gt;搜索&lt;/button&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+
+          <h2 class="doc-h2">紧凑尺寸变体</h2>
+          <div class="demo-box">
+            <div class="demo-stage">
+              <div class="lg-search-bar lg-search-bar--compact" style="max-width: 480px;">
+                <span class="lg-search-bar__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="6.8"></circle>
+                    <line x1="19.5" y1="19.5" x2="16" y2="16"></line>
+                  </svg>
+                </span>
+                <input class="lg-search-bar__input" type="text" placeholder="适合顶部导航栏或卡片内嵌..." />
+                <button class="lg-gel-btn" type="button">搜索</button>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>紧凑胶囊搜索栏</h3>
+                <p>叠加 <code>.lg-search-bar--compact</code> 将高度收束至 56px，适配常规网页布局。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-search-bar lg-search-bar--compact"&gt;
+  &lt;span class="lg-search-bar__icon"&gt;...&lt;/span&gt;
+  &lt;input class="lg-search-bar__input" type="text" placeholder="请输入关键字..." /&gt;
+  &lt;button class="lg-gel-btn" type="button"&gt;搜索&lt;/button&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+
+          <h2 class="doc-h2">类名 API</h2>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>类名</th><th>说明</th><th>默认尺寸 / 行为</th></tr></thead>
+              <tbody>
+                <tr><td><code>.lg-search-bar</code></td><td>液态玻璃搜索栏容器</td><td>最小高度 <code>92px</code>，最大宽度 <code>620px</code></td></tr>
+                <tr><td><code>.lg-search-bar--compact</code></td><td>紧凑修饰类</td><td>高度 <code>56px</code>，字号 <code>15px</code></td></tr>
+                <tr><td><code>.lg-search-bar.is-active</code></td><td>展开激活态</td><td>切换为纯白背景与深色文字</td></tr>
+                <tr><td><code>.lg-search-bar__icon</code></td><td>左侧毛玻璃圆形图标徽章</td><td><code>48px × 48px</code>（紧凑版 <code>36px</code>）</td></tr>
+                <tr><td><code>.lg-search-bar__input</code></td><td>透明输入框</td><td>自适应剩余宽度</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 4: OrbButton 圆形快捷入口 ==================== -->
+        <article class="doc-page" id="page-orb-button">
+          <div class="page-header">
+            <h1 class="page-header__title">圆形快捷入口 <span class="page-header__en">OrbButton</span></h1>
+            <p class="page-header__desc">圆形液态玻璃快捷按钮，悬停时平滑放大 1.05 倍并提亮至 30% 白透光泽，适合放置图标与简短标签。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage" style="gap: 28px;">
+              <button class="lg-orb-btn" type="button" data-toast-msg="点击了「新建文档」">
+                <span class="lg-orb-btn__icon">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <path d="M16 20L34 12L50 18V44L32 52L16 46V20Z" fill="#329cff"/>
+                    <path d="M16 20L34 12L50 18L32 26L16 20Z" fill="#8ee3ff"/>
+                    <path d="M32 26L50 18V44L32 52V26Z" fill="#0d66e8" fill-opacity="0.5"/>
+                  </svg>
+                </span>
+                <span class="lg-orb-btn__label">新建文档</span>
+              </button>
+              <button class="lg-orb-btn" type="button" data-toast-msg="点击了「定时任务」">
+                <span class="lg-orb-btn__icon">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <ellipse cx="32" cy="33" rx="19" ry="21" transform="rotate(-10 32 33)" fill="#2db4ff"/>
+                    <ellipse cx="30" cy="33" rx="14" ry="16" transform="rotate(-10 30 33)" fill="#e8fbff"/>
+                    <path d="M30 22V33L37 37" stroke="#0b6eff" stroke-width="3.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="lg-orb-btn__label">定时任务</span>
+              </button>
+              <button class="lg-orb-btn lg-orb-btn--lg" type="button" data-toast-msg="点击了大号 114px 入口">
+                <span class="lg-orb-btn__icon">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <rect x="16" y="22" width="32" height="28" rx="6" fill="#2c9eff"/>
+                    <path d="M13 24L18 14H46L51 24C48 28 43 28 40 24C37 28 27 28 24 24C21 28 16 28 13 24Z" fill="#d4f6ff"/>
+                    <rect x="27" y="34" width="10" height="16" rx="3" fill="#fff" fill-opacity="0.9"/>
+                  </svg>
+                </span>
+                <span class="lg-orb-btn__label">大号 114px</span>
+              </button>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>标准尺寸 (96px) 与大号 (114px)</h3>
+                <p>内置 <code>.lg-orb-btn--lg</code> 修饰类，用于首屏大视口展示场景。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;button class="lg-orb-btn" type="button"&gt;
+  &lt;span class="lg-orb-btn__icon"&gt;&lt;!-- 图标 SVG 或 IMG --&gt;&lt;/span&gt;
+  &lt;span class="lg-orb-btn__label"&gt;工作台&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- 大号 114px --&gt;
+&lt;button class="lg-orb-btn lg-orb-btn--lg" type="button"&gt;...&lt;/button&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 5: GelButton 高光凝胶按钮 ==================== -->
+        <article class="doc-page" id="page-gel-button">
+          <div class="page-header">
+            <h1 class="page-header__title">高光凝胶按钮 <span class="page-header__en">GelButton</span></h1>
+            <p class="page-header__desc">通过双色对角内阴影（浅色高光 + 柔白反光）营造立体果冻/凝胶质感，内置主色蓝与警示红两种主题。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage">
+              <button class="lg-gel-btn" type="button" data-toast-msg="点击了主操作按钮" data-toast-type="success">确认提交</button>
+              <button class="lg-gel-btn lg-gel-btn--danger" type="button" data-toast-msg="点击了危险警示按钮" data-toast-type="error">删除确认</button>
+              <button class="lg-gel-btn gel-btn-sm" type="button">中小号按钮</button>
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button">透明液态次按钮</button>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>主按钮与次按钮组合</h3>
+                <p>凝胶按钮适合作为液态玻璃卡片中的主 CTA 操作，透明液态按钮适合作为次级操作。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;button class="lg-gel-btn" type="button"&gt;确认提交&lt;/button&gt;
+&lt;button class="lg-gel-btn lg-gel-btn--danger" type="button"&gt;删除确认&lt;/button&gt;
+&lt;button class="lg-glass lg-glass--pill lg-glass--interactive" style="padding: 10px 22px; border: none;"&gt;
+  透明次按钮
+&lt;/button&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 6: Glass 通用液态容器 ==================== -->
+        <article class="doc-page" id="page-glass-card">
+          <div class="page-header">
+            <h1 class="page-header__title">通用液态容器 <span class="page-header__en">Glass</span></h1>
+            <p class="page-header__desc">最基础的原子工具类，可直接附加到任意 <code class="inline-code">div</code>、<code class="inline-code">section</code>、<code class="inline-code">nav</code> 或按钮上，快速组合出卡片、胶囊、圆形或浅色适配形态。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage" style="align-items: stretch;">
+              <div class="lg-glass lg-glass--card" style="padding: 22px; flex: 1 1 220px;">
+                <div style="font-weight: 600; margin-bottom: 6px;">.lg-glass--card</div>
+                <div style="font-size: 13px; opacity: 0.82; line-height: 1.6;">20px 圆角卡片容器，适合仪表盘面板、信息浮窗与介绍模块。</div>
+              </div>
+              <div class="lg-glass lg-glass--card lg-glass--interactive" style="padding: 22px; flex: 1 1 220px;">
+                <div style="font-weight: 600; margin-bottom: 6px;">+ .lg-glass--interactive</div>
+                <div style="font-size: 13px; opacity: 0.82; line-height: 1.6;">叠加可交互修饰类，悬停时自动提亮并轻微放大 1.05 倍。</div>
+              </div>
+              <div class="lg-glass lg-glass--circle lg-glass--interactive" style="width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;">
+                --circle
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>形状与交互原子组合</h3>
+                <p>搭配 <code>--card</code> / <code>--pill</code> / <code>--circle</code> / <code>--interactive</code> / <code>--light</code> 灵活组合。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-glass lg-glass--card" style="padding: 22px;"&gt;普通液态卡片&lt;/div&gt;
+&lt;div class="lg-glass lg-glass--card lg-glass--interactive" style="padding: 22px;"&gt;可悬停卡片&lt;/div&gt;
+&lt;div class="lg-glass lg-glass--pill" style="padding: 10px 22px;"&gt;胶囊容器&lt;/div&gt;
+&lt;div class="lg-glass lg-glass--circle" style="width: 80px; height: 80px;"&gt;圆形容器&lt;/div&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 7: Input & Switch 表单控件 ==================== -->
+        <article class="doc-page" id="page-form-controls">
+          <div class="page-header">
+            <h1 class="page-header__title">表单控件 <span class="page-header__en">Input &amp; Switch</span></h1>
+            <p class="page-header__desc">独立液态玻璃输入框与滑动开关，纯 CSS 驱动焦点发光与选中态过渡。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--col">
+              <div class="form-field">
+                <label for="docInput1">项目名称 (.lg-input)</label>
+                <input id="docInput1" class="lg-input" type="text" placeholder="点击聚焦查看高光呼吸边框..." />
+              </div>
+              <div class="stage-row">
+                <label class="lg-switch">
+                  <input type="checkbox" checked />
+                  <span class="lg-switch__track"></span>
+                  <span>启用实时同步</span>
+                </label>
+                <label class="lg-switch">
+                  <input type="checkbox" />
+                  <span class="lg-switch__track"></span>
+                  <span>接收邮件通知</span>
+                </label>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>输入框与液态开关</h3>
+                <p>Switch 基于原生 <code>&lt;input type="checkbox"&gt;</code> 实现，无需任何 JavaScript。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;input class="lg-input" type="text" placeholder="请输入内容..." /&gt;
+
+&lt;label class="lg-switch"&gt;
+  &lt;input type="checkbox" checked /&gt;
+  &lt;span class="lg-switch__track"&gt;&lt;/span&gt;
+  &lt;span&gt;启用实时同步&lt;/span&gt;
+&lt;/label&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 8: Modal 弹窗 ==================== -->
+        <article class="doc-page" id="page-modal">
+          <div class="page-header">
+            <h1 class="page-header__title">弹窗 <span class="page-header__en">Modal</span></h1>
+            <p class="page-header__desc">浮层液态玻璃对话框。使用专用浮层底色变量 <code class="inline-code">--lg-overlay-bg</code> 与增强模糊半径，确保在任意复杂背景上都通透且文字清晰可读。</p>
+          </div>
+
+          <h2 class="doc-h2">基础确认弹窗 &amp; 表单弹窗</h2>
+          <div class="demo-box">
+            <div class="demo-stage">
+              <button class="lg-gel-btn gel-btn-sm" type="button" id="openBasicModalBtn">打开基础确认弹窗</button>
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" id="openFormModalBtn">打开表单弹窗</button>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>Modal 交互演示</h3>
+                <p>给 <code>.lg-modal-backdrop</code> 切换 <code>.is-open</code> 即可触发展开动画；支持点击遮罩或按 <code>Esc</code> 关闭。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-modal-backdrop is-open" role="dialog" aria-modal="true"&gt;
+  &lt;div class="lg-modal"&gt;
+    &lt;div class="lg-modal__header"&gt;
+      &lt;h3 class="lg-modal__title"&gt;液态玻璃确认弹窗&lt;/h3&gt;
+      &lt;button class="lg-modal__close" type="button"&gt;&amp;times;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="lg-modal__body"&gt;弹窗正文内容...&lt;/div&gt;
+    &lt;div class="lg-modal__footer"&gt;
+      &lt;button class="lg-glass lg-glass--pill lg-glass--interactive" style="height:40px;padding:0 18px;border:none;"&gt;取消&lt;/button&gt;
+      &lt;button class="lg-gel-btn" style="height:40px;min-width:auto;padding:0 20px;font-size:14px;"&gt;确认&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+
+          <h2 class="doc-h2">类名 API</h2>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>类名</th><th>说明</th><th>备注</th></tr></thead>
+              <tbody>
+                <tr><td><code>.lg-modal-backdrop</code></td><td>全屏虚化遮罩层</td><td>默认隐藏，添加 <code>.is-open</code> 显示</td></tr>
+                <tr><td><code>.lg-modal</code></td><td>液态玻璃弹窗主体</td><td>最大宽度 <code>480px</code>，圆角 <code>28px</code></td></tr>
+                <tr><td><code>.lg-modal__header</code> / <code>__title</code> / <code>__close</code></td><td>弹窗头部、标题与圆形关闭按钮</td><td>自带悬停缩放反馈</td></tr>
+                <tr><td><code>.lg-modal__body</code> / <code>__footer</code></td><td>正文区与底部按钮栏</td><td>底部默认右对齐</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 9: Dropdown 下拉菜单 ==================== -->
+        <article class="doc-page" id="page-dropdown">
+          <div class="page-header">
+            <h1 class="page-header__title">下拉菜单 <span class="page-header__en">Dropdown</span></h1>
+            <p class="page-header__desc">向下弹出的液态玻璃菜单列表，支持图标操作项、分隔线、危险操作高亮、选中回显以及右对齐变体。</p>
+          </div>
+
+          <h2 class="doc-h2">操作菜单 &amp; 选择器</h2>
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--tall">
+              <div class="lg-dropdown" id="actionDropdown">
+                <button class="lg-dropdown__trigger" type="button" aria-expanded="false">
+                  <span>快捷操作菜单</span>
+                  <span class="lg-dropdown__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+                      <polyline points="5 8 10 13 15 8"></polyline>
+                    </svg>
+                  </span>
+                </button>
+                <div class="lg-dropdown__menu" role="menu">
+                  <button class="lg-dropdown__item" type="button" data-dropdown-toast="已创建新项目"><span>✨</span><span>新建项目</span></button>
+                  <button class="lg-dropdown__item" type="button" data-dropdown-toast="已导出数据报表 CSV"><span>📄</span><span>导出数据报表</span></button>
+                  <button class="lg-dropdown__item" type="button" data-dropdown-toast="已复制分享链接"><span>🔗</span><span>复制分享链接</span></button>
+                  <div class="lg-dropdown__divider"></div>
+                  <button class="lg-dropdown__item lg-dropdown__item--danger" type="button" data-dropdown-toast="已移入回收站" data-toast-type="error"><span>🗑</span><span>删除项目</span></button>
+                </div>
+              </div>
+
+              <div class="lg-dropdown" id="selectDropdown">
+                <button class="lg-dropdown__trigger" type="button" aria-expanded="false">
+                  <span id="selectDropdownLabel">部署环境：生产环境</span>
+                  <span class="lg-dropdown__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+                      <polyline points="5 8 10 13 15 8"></polyline>
+                    </svg>
+                  </span>
+                </button>
+                <div class="lg-dropdown__menu" role="menu">
+                  <button class="lg-dropdown__item is-active" type="button" data-select-value="生产环境"><span>🚀</span><span>生产环境 (Production)</span></button>
+                  <button class="lg-dropdown__item" type="button" data-select-value="预发环境"><span>🧪</span><span>预发环境 (Staging)</span></button>
+                  <button class="lg-dropdown__item" type="button" data-select-value="测试环境"><span>🛠</span><span>测试环境 (Testing)</span></button>
+                  <button class="lg-dropdown__item" type="button" data-select-value="本地开发"><span>💻</span><span>本地开发 (Local)</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>展开与选中态</h3>
+                <p>给 <code>.lg-dropdown</code> 切换 <code>.is-open</code> 即可展开菜单，支持点击外部或按 <code>Esc</code> 自动收起。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-dropdown is-open"&gt;
+  &lt;button class="lg-dropdown__trigger" type="button"&gt;
+    &lt;span&gt;快捷操作菜单&lt;/span&gt;
+    &lt;span class="lg-dropdown__chevron"&gt;▾&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="lg-dropdown__menu" role="menu"&gt;
+    &lt;button class="lg-dropdown__item is-active" type="button"&gt;新建项目&lt;/button&gt;
+    &lt;button class="lg-dropdown__item" type="button"&gt;导出数据报表&lt;/button&gt;
+    &lt;div class="lg-dropdown__divider"&gt;&lt;/div&gt;
+    &lt;button class="lg-dropdown__item lg-dropdown__item--danger" type="button"&gt;删除项目&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+
+          <h2 class="doc-h2">类名 API</h2>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>类名</th><th>说明</th><th>修饰类</th></tr></thead>
+              <tbody>
+                <tr><td><code>.lg-dropdown</code></td><td>下拉菜单根容器</td><td><code>.is-open</code>（展开）、<code>.lg-dropdown--right</code>（右对齐）</td></tr>
+                <tr><td><code>.lg-dropdown__trigger</code></td><td>触发按钮</td><td>带 <code>.lg-dropdown__chevron</code> 旋转箭头</td></tr>
+                <tr><td><code>.lg-dropdown__menu</code></td><td>悬浮菜单面板</td><td>使用 <code>--lg-overlay-bg</code> 防透字</td></tr>
+                <tr><td><code>.lg-dropdown__item</code></td><td>菜单选项</td><td><code>.is-active</code>（选中）、<code>.lg-dropdown__item--danger</code>（危险）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 10: Toast 轻提示 ==================== -->
+        <article class="doc-page" id="page-toast">
+          <div class="page-header">
+            <h1 class="page-header__title">轻提示 <span class="page-header__en">Toast</span></h1>
+            <p class="page-header__desc">全局轻量级操作反馈，胶囊液态玻璃形态搭配发光状态指示点，支持成功、信息、警告、错误 4 种类型。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage">
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-toast-trigger="success">成功 Toast</button>
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-toast-trigger="info">信息 Toast</button>
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-toast-trigger="warning">警告 Toast</button>
+              <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-toast-trigger="error">错误 Toast</button>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>触发不同状态通知</h3>
+                <p>点击上方按钮将在右上角弹出悬浮轻提示，2.8 秒后自动淡出。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-toast-container"&gt;
+  &lt;div class="lg-toast lg-toast--success"&gt;
+    &lt;span class="lg-toast__dot"&gt;&lt;/span&gt;
+    &lt;span&gt;操作成功：样式已应用&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 11: Tooltip 悬浮提示 ==================== -->
+        <article class="doc-page" id="page-tooltip">
+          <div class="page-header">
+            <h1 class="page-header__title">悬浮提示 <span class="page-header__en">Tooltip</span></h1>
+            <p class="page-header__desc">纯 CSS 实现的悬浮文字气泡，无需编写任何 JavaScript，只需包裹 <code class="inline-code">.lg-tooltip</code> 并设置 <code class="inline-code">data-tooltip</code> 属性即可。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--center" style="padding-top: 56px;">
+              <span class="lg-tooltip" data-tooltip="纯 CSS 液态提示，无需 JS">
+                <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button">悬停查看提示</button>
+              </span>
+              <span class="lg-tooltip" data-tooltip="支持任意按钮、图标或文字元素">
+                <button class="lg-gel-btn gel-btn-sm" type="button">悬停主按钮</button>
+              </span>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>纯 CSS 悬浮气泡</h3>
+                <p>通过伪元素 <code>::after</code> 与 <code>attr(data-tooltip)</code> 渲染，默认居中显示在元素上方。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;span class="lg-tooltip" data-tooltip="纯 CSS 液态提示，无需 JS"&gt;
+  &lt;button class="lg-glass lg-glass--pill lg-glass--interactive" style="height:40px;padding:0 18px;border:none;"&gt;
+    悬停查看提示
+  &lt;/button&gt;
+&lt;/span&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 12: Tabs 分段选项卡 ==================== -->
+        <article class="doc-page" id="page-tabs">
+          <div class="page-header">
+            <h1 class="page-header__title">分段选项卡 <span class="page-header__en">Tabs</span></h1>
+            <p class="page-header__desc">胶囊分段控制器样式的选项卡，选中项带柔和双层内高光与微浮起阴影，适合视图切换与内容分类。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--col">
+              <div>
+                <div class="lg-tabs" role="tablist" id="demoTabs">
+                  <button class="lg-tabs__item is-active" role="tab" data-tab="overview">数据概览</button>
+                  <button class="lg-tabs__item" role="tab" data-tab="activity">操作记录</button>
+                  <button class="lg-tabs__item" role="tab" data-tab="settings">权限配置</button>
+                </div>
+              </div>
+              <div class="lg-glass lg-glass--card stage-tab-panel" id="tabPreview">
+                实时指标：<strong>服务运行正常</strong> · 当前在线节点 18 个，平均响应耗时 24ms。
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>分段切换示例</h3>
+                <p>切换 <code>.lg-tabs__item</code> 上的 <code>.is-active</code> 即可高亮当前选项。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-tabs" role="tablist"&gt;
+  &lt;button class="lg-tabs__item is-active" role="tab"&gt;数据概览&lt;/button&gt;
+  &lt;button class="lg-tabs__item" role="tab"&gt;操作记录&lt;/button&gt;
+  &lt;button class="lg-tabs__item" role="tab"&gt;权限配置&lt;/button&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 13: Progress & Badge ==================== -->
+        <article class="doc-page" id="page-data-display">
+          <div class="page-header">
+            <h1 class="page-header__title">进度条与徽章 <span class="page-header__en">Progress &amp; Badge</span></h1>
+            <p class="page-header__desc">用于展示任务进度与轻量状态标签，延续通透玻璃外壳 + 凝胶高光内芯设计语言。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--col">
+              <div style="width: 100%; max-width: 520px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+                  <span>资源构建进度</span>
+                  <span id="progressText">74%</span>
+                </div>
+                <div class="lg-progress">
+                  <div class="lg-progress__fill" id="progressFill" style="width: 74%;"></div>
+                </div>
+              </div>
+              <div class="stage-row">
+                <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" id="boostProgressBtn">随机更新进度</button>
+                <span class="lg-badge"><span class="lg-badge__dot"></span>运行正常</span>
+                <span class="lg-badge lg-badge--blue"><span class="lg-badge__dot"></span>处理中 · 12 项</span>
+                <span class="lg-badge lg-badge--amber"><span class="lg-badge__dot"></span>待审核 · 3 项</span>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>液态进度条 &amp; 状态徽章</h3>
+                <p>通过控制 <code>.lg-progress__fill</code> 的 <code>width</code> 百分比即可平滑过渡进度。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-progress"&gt;
+  &lt;div class="lg-progress__fill" style="width: 74%;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;span class="lg-badge"&gt;&lt;span class="lg-badge__dot"&gt;&lt;/span&gt;运行正常&lt;/span&gt;
+&lt;span class="lg-badge lg-badge--blue"&gt;&lt;span class="lg-badge__dot"&gt;&lt;/span&gt;处理中&lt;/span&gt;
+&lt;span class="lg-badge lg-badge--amber"&gt;&lt;span class="lg-badge__dot"&gt;&lt;/span&gt;待审核&lt;/span&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- ==================== PAGE 14: Dock 悬浮工具栏 ==================== -->
+        <article class="doc-page" id="page-dock">
+          <div class="page-header">
+            <h1 class="page-header__title">悬浮工具栏 <span class="page-header__en">Dock</span></h1>
+            <p class="page-header__desc">类桌面 Dock 的胶囊悬浮导航栏，支持悬停弹性上浮放大、点击激活高光态，并可无缝嵌套 Tooltip。</p>
+          </div>
+
+          <div class="demo-box">
+            <div class="demo-stage demo-stage--center" style="padding: 56px 28px 40px;">
+              <div class="lg-dock" id="demoDock" role="toolbar" aria-label="快捷工具栏">
+                <span class="lg-tooltip" data-tooltip="首页总览">
+                  <button class="lg-dock__btn is-active" type="button" aria-label="首页总览">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                      <path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path>
+                    </svg>
+                  </button>
+                </span>
+                <span class="lg-tooltip" data-tooltip="全局搜索">
+                  <button class="lg-dock__btn" type="button" aria-label="全局搜索">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                      <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                    </svg>
+                  </button>
+                </span>
+                <span class="lg-tooltip" data-tooltip="应用模块">
+                  <button class="lg-dock__btn" type="button" aria-label="应用模块">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    </svg>
+                  </button>
+                </span>
+                <span class="lg-tooltip" data-tooltip="消息通知">
+                  <button class="lg-dock__btn" type="button" aria-label="消息通知">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+            <div class="demo-meta">
+              <div class="demo-meta__info">
+                <h3>Dock + Tooltip 组合</h3>
+                <p>悬停图标查看上浮放大与气泡提示，点击切换 <code>.is-active</code> 状态。</p>
+              </div>
+              <div class="demo-meta__actions">
+                <button class="code-btn" type="button" data-copy-code>复制代码</button>
+                <button class="code-btn" type="button" data-toggle-code>&lt;/&gt; 展开代码</button>
+              </div>
+            </div>
+            <div class="demo-code"><pre>&lt;div class="lg-dock" role="toolbar"&gt;
+  &lt;span class="lg-tooltip" data-tooltip="首页总览"&gt;
+    &lt;button class="lg-dock__btn is-active" type="button"&gt;...&lt;/button&gt;
+  &lt;/span&gt;
+  &lt;span class="lg-tooltip" data-tooltip="全局搜索"&gt;
+    &lt;button class="lg-dock__btn" type="button"&gt;...&lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</pre></div>
+          </div>
+        </article>
+
+        <!-- 文档底部 上一页 / 下一页 -->
+        <nav class="doc-pager" aria-label="组件上下页切换">
+          <button class="pager-btn" type="button" id="prevPageBtn" hidden>← 上一篇</button>
+          <button class="pager-btn" type="button" id="nextPageBtn">下一篇 →</button>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <!-- 全局 Modal 1：基础确认弹窗 -->
+  <div class="lg-modal-backdrop" id="basicModal" role="dialog" aria-modal="true" aria-labelledby="basicModalTitle">
+    <div class="lg-modal">
+      <div class="lg-modal__header">
+        <h3 class="lg-modal__title" id="basicModalTitle">液态玻璃确认弹窗</h3>
+        <button class="lg-modal__close" type="button" data-close-modal aria-label="关闭弹窗">&times;</button>
+      </div>
+      <div class="lg-modal__body">
+        该弹窗完整继承液态玻璃核心 CSS 变量，使用 <code>--lg-overlay-bg</code> 增强浮层对比度，在深色与浅色主题下均保持通透清晰。
+      </div>
+      <div class="lg-modal__footer">
+        <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-close-modal>取消</button>
+        <button class="lg-gel-btn gel-btn-sm" type="button" id="confirmBasicModal">确认使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局 Modal 2：表单弹窗 -->
+  <div class="lg-modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="lg-modal">
+      <div class="lg-modal__header">
+        <h3 class="lg-modal__title" id="formModalTitle">新建工作空间</h3>
+        <button class="lg-modal__close" type="button" data-close-modal aria-label="关闭弹窗">&times;</button>
+      </div>
+      <form id="workspaceForm">
+        <div class="lg-modal__body">
+          <div class="form-field" style="max-width: 100%;">
+            <label for="projectName">项目名称</label>
+            <input id="projectName" class="lg-input" type="text" placeholder="例如：Design System v2" required />
+          </div>
+          <div class="form-field" style="max-width: 100%;">
+            <label for="projectDesc">简介描述</label>
+            <input id="projectDesc" class="lg-input" type="text" placeholder="输入项目用途或团队说明" required />
+          </div>
+          <label class="lg-switch" style="margin-top: 4px;">
+            <input type="checkbox" checked />
+            <span class="lg-switch__track"></span>
+            <span>开启团队成员自动同步</span>
+          </label>
+        </div>
+        <div class="lg-modal__footer">
+          <button class="lg-glass lg-glass--pill lg-glass--interactive glass-btn-sm" type="button" data-close-modal>取消</button>
+          <button class="lg-gel-btn gel-btn-sm" type="submit">立即创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toastContainer = document.getElementById("toastContainer");
+    const docSidebar = document.getElementById("docSidebar");
+    const navItems = Array.from(document.querySelectorAll(".nav-item[data-page]"));
+    const pageOrder = navItems.map((el) => ({
+      id: el.getAttribute("data-page"),
+      label: el.querySelector("span").textContent
+    }));
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+
+    /* ============ Toast ============ */
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      toast.className = `lg-toast lg-toast--${type}`;
+      toast.innerHTML = `<span class="lg-toast__dot"></span><span></span>`;
+      toast.lastElementChild.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("is-leaving");
+        toast.addEventListener("animationend", () => toast.remove(), { once: true });
+      }, 2800);
+    }
+
+    async function copyText(text, okMsg = "代码已复制到剪贴板") {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(okMsg, "success");
+    }
+
+    /* ============ 文档路由切换 & 上下页 ============ */
+    let currentPage = "overview";
+
+    function switchPage(pageId, pushHash = true) {
+      const target = document.getElementById(`page-${pageId}`);
+      if (!target) return;
+      currentPage = pageId;
+
+      document.querySelectorAll(".doc-page").forEach((p) => p.classList.remove("is-active"));
+      target.classList.add("is-active");
+
+      navItems.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-page") === pageId);
+      });
+
+      const idx = pageOrder.findIndex((p) => p.id === pageId);
+      if (idx > 0) {
+        prevPageBtn.hidden = false;
+        prevPageBtn.textContent = `← ${pageOrder[idx - 1].label}`;
+        prevPageBtn.dataset.target = pageOrder[idx - 1].id;
+      } else {
+        prevPageBtn.hidden = true;
+      }
+      if (idx >= 0 && idx < pageOrder.length - 1) {
+        nextPageBtn.hidden = false;
+        nextPageBtn.textContent = `${pageOrder[idx + 1].label} →`;
+        nextPageBtn.dataset.target = pageOrder[idx + 1].id;
+      } else {
+        nextPageBtn.hidden = true;
+      }
+
+      if (pushHash && location.hash !== `#${pageId}`) {
+        history.replaceState(null, "", `#${pageId}`);
+      }
+      docSidebar.classList.remove("is-open");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page")));
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchPage(el.getAttribute("data-goto"));
+      });
+    });
+
+    prevPageBtn.addEventListener("click", () => switchPage(prevPageBtn.dataset.target));
+    nextPageBtn.addEventListener("click", () => switchPage(nextPageBtn.dataset.target));
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      docSidebar.classList.toggle("is-open");
+    });
+
+    /* ============ 侧边栏组件搜索 ============ */
+    document.getElementById("sidebarSearch").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".nav-group").forEach((group) => {
+        let visibleCount = 0;
+        group.querySelectorAll(".nav-item").forEach((item) => {
+          const hay = (item.textContent + " " + (item.dataset.keywords || "")).toLowerCase();
+          const match = !q || hay.includes(q);
+          item.classList.toggle("is-hidden", !match);
+          if (match) visibleCount++;
+        });
+        group.classList.toggle("is-hidden", visibleCount === 0);
+      });
+    });
+
+    /* ============ Demo 代码展开与复制 ============ */
+    document.querySelectorAll("[data-toggle-code]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest(".demo-box");
+        const codeEl = box.querySelector(".demo-code");
+        const open = codeEl.classList.toggle("is-open");
+        btn.classList.toggle("is-active", open);
+        btn.textContent = open ? "</> 收起代码" : "</> 展开代码";
+      });
+    });
+
+    document.querySelectorAll("[data-copy-code]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest(".demo-box");
+        const text = box.querySelector(".demo-code pre").textContent;
+        copyText(text);
+      });
+    });
+
+    /* ============ 实时调参器 & 主题切换 ============ */
+    const ctrlBlur = document.getElementById("ctrlBlur");
+    const ctrlBg = document.getElementById("ctrlBg");
+    const ctrlRimSize = document.getElementById("ctrlRimSize");
+    const ctrlRimAlpha = document.getElementById("ctrlRimAlpha");
+    const valBlur = document.getElementById("valBlur");
+    const valBg = document.getElementById("valBg");
+    const valRimSize = document.getElementById("valRimSize");
+    const valRimAlpha = document.getElementById("valRimAlpha");
+    const liveCssOutput = document.getElementById("liveCssOutput");
+
+    function applyVars() {
+      const blur = Number(ctrlBlur.value);
+      const bgAlpha = Number(ctrlBg.value).toFixed(2);
+      const rimSize = Number(ctrlRimSize.value);
+      const rimAlpha = Number(ctrlRimAlpha.value).toFixed(2);
+
+      valBlur.textContent = `${blur}px`;
+      valBg.textContent = bgAlpha;
+      valRimSize.textContent = `${rimSize}px`;
+      valRimAlpha.textContent = rimAlpha;
+
+      root.style.setProperty("--lg-blur", `${blur}px`);
+      root.style.setProperty("--lg-bg", `rgba(255, 255, 255, ${bgAlpha})`);
+      root.style.setProperty("--lg-rim-size", `${rimSize}px`);
+      root.style.setProperty("--lg-rim-blur", `${rimSize}px`);
+      root.style.setProperty("--lg-rim-color", `rgba(255, 255, 255, ${rimAlpha})`);
+
+      liveCssOutput.textContent = `.liquid-glass {
+  background: rgba(255, 255, 255, ${bgAlpha});
+  backdrop-filter: blur(${blur}px);
+  -webkit-backdrop-filter: blur(${blur}px);
+  box-shadow:
+    inset ${rimSize}px ${rimSize}px ${rimSize}px rgba(255, 255, 255, ${rimAlpha}),
+    inset -${rimSize}px -${rimSize}px ${rimSize}px rgba(255, 255, 255, ${rimAlpha});
+  transition: all 0.3s ease;
+}`;
+    }
+
+    [ctrlBlur, ctrlBg, ctrlRimSize, ctrlRimAlpha].forEach((el) => el.addEventListener("input", applyVars));
+
+    document.getElementById("resetTunerBtn").addEventListener("click", () => {
+      ctrlBlur.value = 10;
+      ctrlBg.value = 0.05;
+      ctrlRimSize.value = 2;
+      ctrlRimAlpha.value = 0.5;
+      applyVars();
+      showToast("已恢复默认液态玻璃参数", "info");
+    });
+
+    document.getElementById("copyTunerCssBtn").addEventListener("click", () => {
+      copyText(liveCssOutput.textContent, "自定义液态玻璃 CSS 已复制");
+    });
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.getAttribute("data-set-theme");
+        document.body.setAttribute("data-theme", theme);
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        if (theme === "light") {
+          ctrlBg.value = 0.42;
+          ctrlRimAlpha.value = 0.85;
+        } else {
+          ctrlBg.value = 0.05;
+          ctrlRimAlpha.value = 0.5;
+        }
+        applyVars();
+      });
+    });
+
+    /* ============ 组件交互逻辑 ============ */
+    document.getElementById("toggleSearchActive").addEventListener("click", () => {
+      document.getElementById("docSearchBar").classList.toggle("is-active");
+    });
+
+    document.querySelectorAll("[data-toast-msg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showToast(btn.getAttribute("data-toast-msg"), btn.getAttribute("data-toast-type") || "info");
+      });
+    });
+
+    const toastPresets = {
+      success: "操作成功：液态玻璃样式已应用",
+      info: "系统提示：点击顶部「在线调参」可实时微调变量",
+      warning: "注意：深色或高对比背景折射质感更佳",
+      error: "演示错误提示：输入内容格式不正确"
+    };
+    document.querySelectorAll("[data-toast-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-toast-trigger");
+        showToast(toastPresets[t], t);
+      });
+    });
+
+    /* Modal */
+    const basicModal = document.getElementById("basicModal");
+    const formModal = document.getElementById("formModal");
+    function closeAllModals() {
+      document.querySelectorAll(".lg-modal-backdrop.is-open").forEach((m) => m.classList.remove("is-open"));
+    }
+    document.getElementById("openBasicModalBtn").addEventListener("click", () => basicModal.classList.add("is-open"));
+    document.getElementById("openFormModalBtn").addEventListener("click", () => formModal.classList.add("is-open"));
+    document.getElementById("confirmBasicModal").addEventListener("click", () => {
+      closeAllModals();
+      showToast("已确认弹窗操作", "success");
+    });
+    document.getElementById("workspaceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("projectName").value.trim();
+      closeAllModals();
+      showToast(`已创建工作空间：${name || "未命名项目"}`, "success");
+      e.target.reset();
+    });
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", closeAllModals));
+    document.querySelectorAll(".lg-modal-backdrop").forEach((bd) => {
+      bd.addEventListener("click", (e) => { if (e.target === bd) closeAllModals(); });
+    });
+
+    /* Dropdown */
+    function closeAllDropdowns(except = null) {
+      document.querySelectorAll(".lg-dropdown.is-open").forEach((dd) => {
+        if (dd !== except) {
+          dd.classList.remove("is-open");
+          dd.querySelector(".lg-dropdown__trigger")?.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    document.querySelectorAll(".lg-dropdown").forEach((dd) => {
+      const trigger = dd.querySelector(".lg-dropdown__trigger");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains("is-open");
+        closeAllDropdowns(dd);
+        dd.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+    document.querySelectorAll("[data-dropdown-toast]").forEach((item) => {
+      item.addEventListener("click", () => {
+        closeAllDropdowns();
+        showToast(item.getAttribute("data-dropdown-toast"), item.getAttribute("data-toast-type") || "info");
+      });
+    });
+    const selectDropdownLabel = document.getElementById("selectDropdownLabel");
+    document.querySelectorAll("[data-select-value]").forEach((item) => {
+      item.addEventListener("click", () => {
+        const val = item.getAttribute("data-select-value");
+        item.parentElement.querySelectorAll(".lg-dropdown__item").forEach((i) => i.classList.remove("is-active"));
+        item.classList.add("is-active");
+        selectDropdownLabel.textContent = `部署环境：${val}`;
+        closeAllDropdowns();
+        showToast(`已切换环境：${val}`, "success");
+      });
+    });
+    document.addEventListener("click", () => closeAllDropdowns());
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllModals();
+        closeAllDropdowns();
+      }
+    });
+
+    /* Tabs */
+    const tabContents = {
+      overview: "实时指标：<strong>服务运行正常</strong> · 当前在线节点 18 个，平均响应耗时 24ms。",
+      activity: "操作记录：今天 10:24 管理员更新了主题配置；09:40 发布了 v1.0 样式资源包。",
+      settings: "权限配置：当前工作空间已开启只读预览与团队成员协同编辑权限。"
+    };
+    const tabPreview = document.getElementById("tabPreview");
+    document.querySelectorAll("#demoTabs .lg-tabs__item").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#demoTabs .lg-tabs__item").forEach((t) => t.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        tabPreview.innerHTML = tabContents[tab.getAttribute("data-tab")];
+      });
+    });
+
+    /* Progress & Dock */
+    document.getElementById("boostProgressBtn").addEventListener("click", () => {
+      const pct = Math.floor(Math.random() * 75) + 20;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${pct}%`;
+    });
+    document.querySelectorAll("#demoDock .lg-dock__btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#demoDock .lg-dock__btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    /* 初始化路由与变量 */
+    applyVars();
+    const initialHash = location.hash.replace("#", "");
+    switchPage(document.getElementById(`page-${initialHash}`) ? initialHash : "overview", false);
+  </script>
+</body>
+</html>
